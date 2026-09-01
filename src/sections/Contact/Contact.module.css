@@ -1,0 +1,203 @@
+/* Contact.module.css — Shots 09–10 Resolution & Contact */
+
+.contact {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(80px, 12vh, 140px) var(--section-pad-x) clamp(48px, 6vh, 80px);
+  position: relative;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-bg);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - clamp(140px, 20vh, 220px));
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  width: 100%;
+  gap: var(--space-8);
+}
+
+.mainBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 840px;
+  margin-top: auto;
+}
+
+.shotHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: var(--space-3);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.availability {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.closingHeadline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(44px, 6.5vw, 92px);
+  font-weight: var(--weight-display);
+  line-height: 0.94;
+  letter-spacing: var(--tracking-tightest);
+  color: var(--color-bright);
+  text-transform: uppercase;
+}
+
+.closeLine {
+  display: block;
+}
+
+.supportingText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body-lg);
+  color: var(--color-mid);
+  line-height: 1.6;
+  max-width: 54ch;
+}
+
+.emailContainer {
+  padding-top: var(--space-4);
+}
+
+.primaryEmailLink {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 3.8vw, 44px);
+  font-weight: 600;
+  color: var(--color-bright);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  letter-spacing: -0.02em;
+  padding: 16px 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.primaryEmailLink:hover {
+  background: var(--color-bright);
+  color: var(--color-bg);
+  border-color: var(--color-bright);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.emailText {
+  display: block;
+}
+
+.emailArrow {
+  color: var(--color-accent);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.primaryEmailLink:hover .emailArrow {
+  color: var(--color-bg);
+  transform: translate(4px, -4px);
+}
+
+/* ── FOOTER & COLOPHON ──────────────────────── */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule);
+  width: 100%;
+}
+
+.socialRow {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.socialLink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-mid);
+  text-decoration: none;
+  letter-spacing: var(--tracking-mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.socialLink:hover {
+  color: var(--color-accent);
+}
+
+.socialArrow {
+  font-size: 0.85em;
+}
+
+.colophonRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.identityTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-dim);
+  letter-spacing: 0.06em;
+}
+
+.yearTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-dim);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 768px) {
+  .closingHeadline {
+    font-size: clamp(38px, 10vw, 64px);
+  }
+
+  .primaryEmailLink {
+    font-size: clamp(18px, 5vw, 24px);
+    padding: 12px 20px;
+  }
+
+  .colophonRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}

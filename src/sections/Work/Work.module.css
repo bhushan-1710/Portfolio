@@ -1,0 +1,1109 @@
+/* Work.module.css — Shots 04–07 Cinematic Work Archive */
+
+.workSection {
+  position: relative;
+  width: 100%;
+}
+
+.sectionHeaderWrap {
+  padding: clamp(64px, 10vh, 120px) var(--section-pad-x) var(--space-6);
+  border-top: 1px solid var(--color-rule);
+}
+
+.headerInner {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionEyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+  color: var(--color-bright);
+  letter-spacing: var(--tracking-tight);
+  max-width: 32ch;
+  line-height: 1.1;
+}
+
+.projectSequence {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── CINEMATIC SHOT CONTAINER ──────────────── */
+
+.projectShot {
+  min-height: 100vh;
+  padding: clamp(56px, 7vh, 84px) var(--section-pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  transition: background-color var(--dur-slow) var(--ease-out);
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-bg);
+}
+
+.inner {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.shotHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.shotMetaLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.shotBadge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.projectCategory {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-mid);
+  text-transform: uppercase;
+}
+
+.projectYear {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-dim);
+  text-transform: uppercase;
+}
+
+.projectTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.projectTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.0;
+}
+
+.titleMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.titleLineInner {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  transform: translateY(0%);
+}
+
+.titleNum {
+  font-family: var(--font-mono);
+  font-size: 0.45em;
+  color: var(--color-accent);
+  font-weight: 500;
+  transform: translateY(-0.35em);
+}
+
+.titleLink {
+  color: var(--color-bright);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.titleLink:hover {
+  color: var(--color-accent);
+}
+
+.titleArrow {
+  font-size: 0.6em;
+  color: var(--color-accent);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.titleLink:hover .titleArrow {
+  transform: translate(4px, -4px);
+}
+
+.projectLead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body-lg);
+  color: var(--color-mid);
+  max-width: 48ch;
+  line-height: 1.5;
+}
+
+/* ── PREVIEW PLATE CONTAINER ───────────────── */
+
+.previewWrapper {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.previewWrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.previewExternalLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.previewPlate {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.browserDots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.previewUrl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.liveBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.liveBadgeCiv {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(226, 160, 63, 0.2);
+  color: #E2A03F;
+}
+
+.liveBadgeDunowen {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(197, 168, 128, 0.2);
+  color: #C5A880;
+}
+
+.liveBadgePerspect {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(212, 163, 115, 0.2);
+  color: #D4A373;
+}
+
+.liveBadgeZeris {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.2);
+  color: #38BDF8;
+}
+
+.previewHeaderDunowen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+.browserDotsDunowen {
+  display: flex;
+  gap: 6px;
+}
+
+.dotDunowen {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(197, 168, 128, 0.35);
+}
+
+.previewUrlDunowen {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(245, 241, 232, 0.7);
+}
+
+.previewHeaderPerspect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.38);
+  border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+}
+
+/* ── 01 CIVILISATION ATMOSPHERE ─────────────── */
+
+.previewCivilisation {
+  background: linear-gradient(145deg, #13171F 0%, #0A0D12 100%);
+  color: #F1F5F9;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.civilisationHero {
+  padding: clamp(20px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex-grow: 1;
+}
+
+.civilisationNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: var(--space-4);
+}
+
+.civilisationLogo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  color: #FFFFFF;
+}
+
+.civilisationNavLinks {
+  display: flex;
+  gap: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.activeLink {
+  color: #E2A03F !important;
+}
+
+.civilisationContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 900px;
+}
+
+.civTopTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #E2A03F;
+}
+
+.civilisationTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 3.2vw, 42px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.civilisationSub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #94A3B8;
+  max-width: 65ch;
+}
+
+.civilisationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.civCard {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.civMetric {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.civMetricLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94A3B8;
+  letter-spacing: 0.04em;
+}
+
+/* ── 02 DUNOWEN HOUSE ATMOSPHERE ───────────── */
+
+.previewDunowen {
+  background: linear-gradient(145deg, #16231D 0%, #0F1714 100%);
+  color: #F5F1E8;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dunowenHero {
+  padding: clamp(20px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex-grow: 1;
+}
+
+.dunowenTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.12);
+  padding-bottom: var(--space-3);
+}
+
+.dunowenLocation {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #C5A880;
+}
+
+.dunowenLogo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: #F5F1E8;
+}
+
+.dunowenTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: rgba(245, 241, 232, 0.6);
+}
+
+.dunowenBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dunowenQuoteBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dunowenEst {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #C5A880;
+  letter-spacing: 0.08em;
+}
+
+.dunowenTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.8vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #F5F1E8;
+  max-width: 34ch;
+}
+
+.dunowenPillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.dunPillar {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(245, 241, 232, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dunPillarNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #C5A880;
+}
+
+.dunPillar strong {
+  font-size: 15px;
+  color: #FFFFFF;
+}
+
+.dunPillar small {
+  font-size: 11.5px;
+  color: rgba(245, 241, 232, 0.6);
+}
+
+/* ── 03 PERSPECT HUES ATMOSPHERE ───────────── */
+
+.previewPerspect {
+  background: linear-gradient(145deg, #241E1C 0%, #171312 100%);
+  color: #FAF6F0;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.perspectHero {
+  padding: clamp(20px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex-grow: 1;
+}
+
+.perspectNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(250, 246, 240, 0.1);
+  padding-bottom: var(--space-4);
+}
+
+.perspectLogo {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+
+.perspectSubtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #D4A373;
+}
+
+.perspectContent {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.perspectLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.perspectTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #D4A373;
+}
+
+.perspectTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 450;
+  line-height: 1.35;
+  color: #FAF6F0;
+  font-style: italic;
+}
+
+.perspectActiveMaterial {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #D4A373;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(250, 246, 240, 0.08);
+}
+
+.perspectRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.swatchTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(250, 246, 240, 0.6);
+  text-transform: uppercase;
+}
+
+.swatchGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.swatchButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(250, 246, 240, 0.1);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: #FAF6F0;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.swatchButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #D4A373;
+}
+
+.swatchActive {
+  background: rgba(212, 163, 115, 0.15) !important;
+  border-color: #D4A373 !important;
+}
+
+.swatchColor {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.swatchLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* ── 04 ZERIS REAL ESTATE ATMOSPHERE ───────── */
+
+.previewZeris {
+  background: linear-gradient(145deg, #0D1629 0%, #070B14 100%);
+  color: #F8FAFC;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.zerisHero {
+  padding: clamp(20px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex-grow: 1;
+}
+
+.zerisNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(248, 250, 252, 0.1);
+  padding-bottom: var(--space-4);
+}
+
+.zerisLogo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+
+.zerisPills {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.zerisLive {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.zerisTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(248, 250, 252, 0.6);
+}
+
+.zerisContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.zerisCalcContainer {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: var(--radius-md);
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.zerisCalcHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.zerisCalcTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.zerisCalcSub {
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+.zerisChip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.zerisSliderRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sliderLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.sliderLabelRow strong {
+  font-size: 16px;
+  color: #38BDF8;
+}
+
+.zerisRange {
+  width: 100%;
+  accent-color: #38BDF8;
+  cursor: pointer;
+}
+
+.zerisMetricsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  border-top: 1px solid rgba(248, 250, 252, 0.08);
+  padding-top: var(--space-4);
+}
+
+.zerisMetricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.zerisMetricCard small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+.zerisMetricCard strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* ── PROJECT FOOTER & METADATA ─────────────── */
+
+.projectFooter {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-sub);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.metricVal {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-bright);
+}
+
+.metricLabel {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-dim);
+}
+
+.outcomeBlock {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-4);
+}
+
+.outcomeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footerLabel {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.footerValue {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-bright);
+}
+
+.outcomeText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--color-mid);
+  line-height: 1.5;
+}
+
+.launchBlock {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.launchBtn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  background: var(--color-bright);
+  padding: 14px 22px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: all var(--dur-fast) var(--ease-out);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.launchBtn:hover {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 85, 61, 0.25);
+}
+
+.btnArrow {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.launchBtn:hover .btnArrow {
+  transform: translate(3px, -3px);
+}
+
+/* ── NEW FEATURED WORK ATMOSPHERES ─────────── */
+
+.previewBechtel {
+  background: linear-gradient(145deg, #182230 0%, #0F1722 100%);
+  color: #F0F4F8;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewPentagram {
+  background: linear-gradient(145deg, #141416 0%, #0A0A0B 100%);
+  color: #FFFFFF;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewAman {
+  background: linear-gradient(145deg, #1C1A17 0%, #100E0D 100%);
+  color: #F5EFE6;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewHarper {
+  background: linear-gradient(145deg, #141B26 0%, #0B111A 100%);
+  color: #F0F4F8;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewTilt {
+  background: linear-gradient(145deg, #221E1B 0%, #141210 100%);
+  color: #F5EFE6;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewXpo {
+  background: linear-gradient(145deg, #1E181B 0%, #120E10 100%);
+  color: #F8F0F3;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.disciplinesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.practiceCard {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.practiceCard strong {
+  font-size: 13px;
+  color: #FFFFFF;
+}
+
+.practiceCard small {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .projectFooter {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .launchBlock {
+    justify-content: flex-start;
+  }
+
+  .perspectContent {
+    grid-template-columns: 1fr;
+  }
+
+  .disciplinesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .projectTitle {
+    font-size: clamp(30px, 7.5vw, 46px);
+  }
+
+  .civilisationGrid,
+  .dunowenPillars,
+  .zerisMetricsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .outcomeBlock {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .shotHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .shotMetaLeft {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .civilisationNav,
+  .dunowenTop,
+  .perspectNav,
+  .zerisNav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .civilisationNavLinks {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .previewUrl,
+  .previewUrlDunowen {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .zerisPills {
+    flex-wrap: wrap;
+  }
+
+  .previewCivilisation,
+  .previewDunowen,
+  .previewPerspect,
+  .previewZeris,
+  .previewBechtel,
+  .previewPentagram,
+  .previewAman,
+  .previewHarper,
+  .previewTilt,
+  .previewXpo {
+    min-height: auto;
+  }
+}
+

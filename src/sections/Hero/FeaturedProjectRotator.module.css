@@ -1,0 +1,294 @@
+/* FeaturedProjectRotator.module.css — Editorial Browser Card with Smooth Content Rotator */
+
+.rotatorContainer {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.mountingRail {
+  position: absolute;
+  top: 15px;
+  right: -12px;
+  width: 82%;
+  height: 100%;
+  border: 1px dashed rgba(20, 23, 32, 0.15);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.artifactPlate {
+  background: linear-gradient(145deg, #161B22 0%, #0D1117 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transition: border-color var(--dur-normal) var(--ease-out);
+}
+
+.rotatorContainer:hover .artifactPlate {
+  border-color: rgba(232, 90, 60, 0.35);
+}
+
+.plateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 8px;
+}
+
+.browserDots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 0.3s ease;
+}
+
+.rotatorContainer:hover .dot:nth-child(1) {
+  background: #FF5F56;
+}
+.rotatorContainer:hover .dot:nth-child(2) {
+  background: #FFBD2E;
+}
+.rotatorContainer:hover .dot:nth-child(3) {
+  background: #27C93F;
+}
+
+.plateUrl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.badgeGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stateBadge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 90, 60, 0.18);
+  color: #E85A3C;
+  flex-shrink: 0;
+}
+
+/* ── PROGRESS TRACK & FILL ─────────────────── */
+
+.progressTrack {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  width: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ── CONTENT BODY ──────────────────────────── */
+
+.plateBody {
+  padding: clamp(18px, 2.4vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: #FFFFFF;
+  min-height: 230px;
+  box-sizing: border-box;
+  justify-content: space-between;
+  will-change: transform, opacity;
+}
+
+.categoryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.categoryTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #E2A03F;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yearTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.stageHeadline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.stageDescription {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #94A3B8;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.disciplinesRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.disciplinePill {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.actionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exploreLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #E85A3C;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.exploreLink:hover {
+  color: #ff7456;
+}
+
+.exploreArrow {
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.exploreLink:hover .exploreArrow {
+  transform: translate(2px, -2px);
+}
+
+.clientTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── STATUS CHIP ───────────────────────────── */
+
+.floatingChip {
+  position: absolute;
+  bottom: -14px;
+  right: 18px;
+  background: #0E1015;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  z-index: 3;
+}
+
+.chipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #27C93F;
+  box-shadow: 0 0 6px rgba(39, 201, 63, 0.7);
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+
+@media (max-width: 768px) {
+  .rotatorContainer {
+    max-width: 100%;
+  }
+
+  .plateBody {
+    min-height: 210px;
+    padding: var(--space-4);
+  }
+
+  .stageHeadline {
+    font-size: 16px;
+  }
+
+  .stageDescription {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+  }
+
+  .mountingRail {
+    display: none;
+  }
+}

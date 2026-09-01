@@ -1,0 +1,353 @@
+/* Services.module.css — Editorial Service Architecture & Capability System */
+
+.servicesSection {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  position: relative;
+  box-sizing: border-box;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-rule);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ── HEADER ───────────────────────────────── */
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 920px;
+}
+
+.badgeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: var(--space-3);
+  will-change: transform, opacity;
+}
+
+.sectionEyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.serviceCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-dim);
+}
+
+.titleMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.titleLineInner {
+  display: block;
+  transform: translateY(0%);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-heading);
+  font-weight: var(--weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-bright);
+}
+
+.sectionLead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body-lg);
+  color: var(--color-mid);
+  line-height: 1.55;
+  max-width: 760px;
+  will-change: transform, opacity;
+}
+
+/* ── EDITORIAL SERVICE LIST ────────────────── */
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-bone);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-rule);
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.03);
+}
+
+.serviceRow {
+  position: relative;
+  padding: clamp(24px, 3.5vw, 36px) clamp(20px, 3.5vw, 40px);
+  border-bottom: 1px solid var(--color-rule);
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.serviceRow:last-child {
+  border-bottom: none;
+}
+
+.serviceRow:focus-visible {
+  background-color: var(--color-surface);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+/* Accent terracotta hairline */
+.rowAccentBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-accent);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transform-origin: center;
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+/* ── ROW GRID (4 COLUMNS) ─────────────────── */
+
+.rowGrid {
+  display: grid;
+  grid-template-columns: 70px 1.4fr 1.6fr 1.8fr;
+  gap: clamp(16px, 2.5vw, 36px);
+  align-items: flex-start;
+}
+
+/* Column 1: Number */
+.colNumber {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.serviceNum {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-dim);
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-rule);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Column 2: Title */
+.colTitle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.serviceSubtitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-dim);
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.serviceHeading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-bright);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+/* Column 3: Description */
+.colDescription {
+  display: flex;
+}
+
+.serviceDesc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  color: var(--color-mid);
+  line-height: 1.58;
+  transition: color 0.3s ease;
+}
+
+/* Column 4: Capabilities */
+.colCapabilities {
+  display: flex;
+}
+
+.capabilityPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.capabilityPill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-sub);
+  border-radius: var(--radius-xs);
+  color: var(--color-mid);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+/* ── INTERACTIVE HOVER & ACTIVE STATES ───────── */
+
+.serviceRow:hover,
+.serviceRow.rowActive {
+  background-color: var(--color-surface);
+}
+
+.serviceRow:hover .rowAccentBar,
+.serviceRow.rowActive .rowAccentBar {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.serviceRow:hover .serviceNum,
+.serviceRow.rowActive .serviceNum {
+  color: var(--color-accent);
+  transform: translateX(2px);
+}
+
+.serviceRow:hover .statusDot,
+.serviceRow.rowActive .statusDot {
+  background: var(--color-accent);
+  transform: scale(1.25);
+}
+
+.serviceRow:hover .serviceSubtitle,
+.serviceRow.rowActive .serviceSubtitle {
+  color: var(--color-accent);
+}
+
+.serviceRow:hover .serviceHeading,
+.serviceRow.rowActive .serviceHeading {
+  transform: translateX(5px);
+  color: var(--color-bright);
+}
+
+.serviceRow:hover .serviceDesc,
+.serviceRow.rowActive .serviceDesc {
+  color: var(--color-text);
+}
+
+.serviceRow:hover .capabilityPill,
+.serviceRow.rowActive .capabilityPill {
+  border-color: var(--color-rule);
+  color: var(--color-bright);
+  background: var(--color-bg);
+}
+
+/* ── SECONDARY SERVICE (06) STYLING ────────── */
+
+.rowSecondary {
+  background: rgba(245, 239, 230, 0.4);
+  opacity: 0.92;
+}
+
+.rowSecondary .serviceSubtitle {
+  color: var(--color-dim);
+}
+
+.rowSecondary .serviceHeading {
+  font-size: clamp(18px, 1.8vw, 24px);
+}
+
+/* ── RESPONSIVE ADAPTATIONS ─────────────────── */
+
+@media (max-width: 1180px) {
+  .rowGrid {
+    grid-template-columns: 50px 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .colCapabilities {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .serviceList {
+    border-radius: var(--radius-md);
+  }
+
+  .serviceRow {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .rowGrid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .colNumber {
+    justify-content: space-between;
+    width: 100%;
+    border-bottom: 1px solid var(--color-rule-subtle);
+    padding-bottom: var(--space-2);
+  }
+
+  .serviceHeading {
+    font-size: 20px;
+  }
+
+  .serviceRow:hover .serviceHeading,
+  .serviceRow.rowActive .serviceHeading {
+    transform: none;
+  }
+
+  .capabilityPills {
+    gap: 4px;
+  }
+
+  .capabilityPill {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+}

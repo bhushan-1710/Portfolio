@@ -1,0 +1,93 @@
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS — KINETIC EDITORIAL SCULPTURE
+   Warm tactile cream, deep ink, bone, and signature terracotta.
+   ───────────────────────────────────────────── */
+
+:root {
+  /* ── LOCKED COLOR PALETTE ────────────────── */
+  --color-bg:          #F5EFE6; /* Warm tactile cream foundation */
+  --color-bg-alt:      #EBE4DA; /* Slightly deeper tone for depth */
+  --color-surface:     #FFFFFF; /* Clean card surface */
+  --color-surface-sub: #E8E0D4; /* Borders and dividers */
+  --color-rule:        #DFD7CB; /* Architectural hairline divider */
+  --color-rule-subtle: #E8E1D5;
+  --color-dim:         #7C756B; /* Secondary muted text */
+  --color-mid:         #4D473E; /* Medium contrast body text */
+  --color-text:        #23201B; /* Primary readable text */
+  --color-bright:      #141720; /* Deep ink for headlines */
+
+  /* One Signature Accent: Terracotta */
+  --color-accent:       #E85A3C;
+  --color-accent-hover: #F0684C;
+  --color-accent-dim:   rgba(232, 90, 60, 0.35);
+  --color-accent-faint: rgba(232, 90, 60, 0.08);
+
+  /* Bone Interior Tone */
+  --color-bone:         #FAF6F0;
+
+  /* ── TYPOGRAPHY ─────────────────────────── */
+  --font-sans:  'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+
+  /* Monolithic Display Scale */
+  --type-display-huge: clamp(64px, 10vw, 150px);
+  --type-display:      clamp(44px, 6.8vw, 100px);
+  --type-heading:      clamp(28px, 3.8vw, 52px);
+  --type-subheading:   clamp(19px, 2.2vw, 28px);
+  --type-body-lg:      clamp(16px, 1.25vw, 20px);
+  --type-body:         clamp(15px, 1.1vw, 17px);
+  --type-small:        13px;
+  --type-mono:         12px;
+  --type-mono-sm:      10.5px;
+
+  /* Weights */
+  --weight-display:    650;
+  --weight-heading:    600;
+  --weight-subheading: 500;
+  --weight-body:       400;
+  --weight-mono:       400;
+
+  /* Tracking */
+  --tracking-tightest: -0.045em;
+  --tracking-tight:    -0.03em;
+  --tracking-normal:   -0.01em;
+  --tracking-mono:      0.08em;
+  --tracking-label:     0.12em;
+
+  /* ── SPACING ────────────────────────────── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10:  128px;
+  --space-11:  160px;
+
+  --section-pad-x: clamp(24px, 5.5vw, 96px);
+  --section-pad-y: clamp(96px, 12vh, 160px);
+
+  /* ── GRID & RADIUS ──────────────────────── */
+  --grid-max:      1440px;
+  --radius-xs:     2px;
+  --radius-sm:     4px;
+  --radius-md:     10px;
+  --radius-lg:     18px;
+  --radius-pill:   999px;
+
+  /* ── TRANSITIONS ─────────────────────────── */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:      200ms;
+  --dur-base:      380ms;
+  --dur-slow:      700ms;
+
+  /* ── Z-INDEX ─────────────────────────────── */
+  --z-canvas:   0;
+  --z-sections: 10;
+  --z-ui:       20;
+  --z-nav:      40;
+}

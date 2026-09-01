@@ -1,0 +1,104 @@
+/* ─────────────────────────────────────────────
+   TYPOGRAPHY — High-Impact Editorial & Grotesk
+   ───────────────────────────────────────────── */
+
+/* Huge Display — Monolithic Scene Titles */
+.type-display-huge {
+  font-family: var(--font-sans);
+  font-size: var(--type-display-huge);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-tightest);
+  line-height: 0.92;
+  color: var(--color-bright);
+}
+
+/* Display — Major statements */
+.type-display {
+  font-family: var(--font-sans);
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-tight);
+  line-height: 0.96;
+  color: var(--color-bright);
+}
+
+/* Heading — Project titles & major section headers */
+.type-heading {
+  font-family: var(--font-sans);
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.08;
+  color: var(--color-bright);
+}
+
+/* Subheading — Callouts, lead paragraphs */
+.type-subheading {
+  font-family: var(--font-sans);
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-subheading);
+  letter-spacing: var(--tracking-normal);
+  line-height: 1.28;
+  color: var(--color-bright);
+}
+
+/* Body Large */
+.type-body-lg {
+  font-family: var(--font-sans);
+  font-size: var(--type-body-lg);
+  font-weight: var(--weight-body);
+  letter-spacing: var(--tracking-normal);
+  line-height: 1.6;
+  color: var(--color-mid);
+}
+
+/* Body */
+.type-body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  font-weight: var(--weight-body);
+  letter-spacing: var(--tracking-normal);
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+/* Small */
+.type-small {
+  font-family: var(--font-sans);
+  font-size: var(--type-small);
+  font-weight: var(--weight-body);
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--color-dim);
+}
+
+/* Monospace — metadata, numbers, tags */
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  font-weight: var(--weight-mono);
+  letter-spacing: var(--tracking-mono);
+  line-height: 1.4;
+  color: var(--color-dim);
+}
+
+/* Monospace small — shot indicators, badges */
+.type-mono-sm {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-sm);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  color: var(--color-dim);
+  text-transform: uppercase;
+}
+
+/* Shot Badge */
+.type-shot-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}

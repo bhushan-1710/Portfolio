@@ -1,0 +1,228 @@
+/* Hero.module.css — Layered Editorial Studio Poster Hero with Pinned Viewport */
+
+.hero {
+  min-height: 175vh !important;
+  position: relative !important;
+  display: block !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.heroSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(92px, 11vh, 120px) var(--section-pad-x) clamp(32px, 4vh, 48px);
+  box-sizing: border-box;
+}
+
+.heroReducedMotion {
+  min-height: 100vh !important;
+}
+
+.heroReducedMotion .heroSticky {
+  position: relative !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  height: 100%;
+  gap: var(--space-5);
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: var(--space-3);
+  flex-shrink: 0;
+}
+
+.disciplineTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.statusTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-dim);
+  text-transform: uppercase;
+}
+
+.heroComposition {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: var(--space-8);
+  align-items: center;
+  margin-top: auto;
+  margin-bottom: auto;
+  position: relative;
+  width: 100%;
+}
+
+.headlineWrapper {
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.stageWrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.displayHeadline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(38px, 4.8vw, 76px);
+  font-weight: var(--weight-display);
+  line-height: 0.96;
+  letter-spacing: var(--tracking-tightest);
+  color: var(--color-bright);
+  text-transform: uppercase;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.lineInner {
+  display: block;
+  transform: translateY(0%);
+}
+
+.slitFocusWord {
+  color: var(--color-bright);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ── MANIFESTO & ACTIONS ────────────────────── */
+
+.manifestoRow {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
+  align-items: end;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.manifestoLeft {
+  display: flex;
+  flex-direction: column;
+  max-width: 52ch;
+}
+
+.supportingText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  color: var(--color-mid);
+  line-height: 1.55;
+}
+
+.manifestoRight {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.exploreLink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-bright);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  letter-spacing: var(--tracking-mono);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.exploreLink:hover {
+  color: var(--color-accent);
+}
+
+.arrowIcon {
+  color: var(--color-accent);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.exploreLink:hover .arrowIcon {
+  transform: translateY(3px);
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .heroComposition {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .manifestoRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .manifestoRight {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 145vh !important;
+  }
+
+  .heroSticky {
+    height: 100vh;
+    padding: clamp(75px, 10vh, 90px) var(--section-pad-x) var(--space-4);
+  }
+
+  .displayHeadline {
+    font-size: clamp(32px, 8.5vw, 52px);
+    line-height: 0.96;
+  }
+
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}

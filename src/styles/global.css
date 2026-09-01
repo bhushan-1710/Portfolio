@@ -1,0 +1,143 @@
+/* ─────────────────────────────────────────────
+   GLOBAL — Canvas, Layout, Atmosphere, Scroll
+   ───────────────────────────────────────────── */
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Canvas is fixed full-viewport behind everything */
+.canvas-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* DOM content scrolls over the fixed canvas */
+.dom-content {
+  position: relative;
+  z-index: var(--z-sections);
+  pointer-events: none;
+}
+
+/* Interactive DOM elements override pointer-events */
+.dom-content a,
+.dom-content button,
+.dom-content input,
+.dom-content select,
+.dom-content [role="button"],
+.interactive {
+  pointer-events: all;
+}
+
+/* ── SHOT SECTIONS ────────────────────────── */
+
+.shot-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  scroll-margin-top: 100px;
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  box-sizing: border-box;
+}
+
+/* ── HORIZONTAL RULE ─────────────────────── */
+
+.rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-rule);
+  border: none;
+  margin: var(--space-4) 0;
+}
+
+.rule--accent {
+  background-color: var(--color-accent);
+}
+
+/* ── ACCESSIBILITY & UTILITIES ───────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── REDUCED MOTION ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── SCROLLBAR ────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-rule);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dim);
+}
+
+/* ── SELECTION ───────────────────────────── */
+
+::selection {
+  background-color: var(--color-accent-dim);
+  color: var(--color-bright);
+}

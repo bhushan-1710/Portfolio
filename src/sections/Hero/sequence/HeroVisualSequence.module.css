@@ -1,0 +1,588 @@
+/* HeroVisualSequence.module.css — Cinematic Scroll-Driven Visual Sequence */
+
+.sequenceStage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  height: 480px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stateContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+/* ── COMMON PLATE COMPONENTS ───────────────── */
+
+.plateHeader,
+.workspaceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 8px;
+}
+
+.browserDots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.plateUrl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stateBadge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 90, 60, 0.18);
+  color: #E85A3C;
+  flex-shrink: 0;
+}
+
+/* ── STATE 01: INTERFACE ARTIFACT ──────────── */
+
+.mountingRail {
+  position: absolute;
+  top: 15px;
+  right: -12px;
+  width: 80%;
+  height: 100%;
+  border: 1px dashed rgba(20, 23, 32, 0.15);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.artifactPlate {
+  background: linear-gradient(145deg, #161B22 0%, #0D1117 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2), 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.plateBody {
+  padding: clamp(20px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: #FFFFFF;
+}
+
+.categoryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.categoryTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #E2A03F;
+  text-transform: uppercase;
+}
+
+.yearTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.stageHeadline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.stageDescription {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #94A3B8;
+}
+
+.disciplinesRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.disciplinePill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.actionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exploreLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #E85A3C;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.exploreArrow {
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.exploreLink:hover .exploreArrow {
+  transform: translate(2px, -2px);
+}
+
+.clientTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.floatingChip {
+  position: absolute;
+  bottom: -14px;
+  right: 20px;
+  background: #141720;
+  border: 1px solid rgba(232, 90, 60, 0.35);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: #E85A3C;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  z-index: 3;
+}
+
+.chipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+}
+
+/* ── STATE 02: CREATIVE WORKSPACE ─────────── */
+
+.studioBackdrop {
+  position: absolute;
+  top: -12px;
+  left: -14px;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 23, 32, 0.04);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.workspaceCard {
+  background: linear-gradient(145deg, #1C1E24 0%, #111317 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.workspaceBody {
+  padding: clamp(18px, 2.2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: #FFFFFF;
+}
+
+.workspaceTopGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-3);
+}
+
+.displayMini {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.miniLabel {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #38BDF8;
+}
+
+.wireframeGrid {
+  height: 60px;
+  background: rgba(56, 189, 248, 0.04);
+  border: 1px dashed rgba(56, 189, 248, 0.25);
+  border-radius: var(--radius-sm);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gridFocusBox {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #38BDF8;
+  padding: 3px 6px;
+  background: rgba(56, 189, 248, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+.printProof {
+  background: #FAF6F0;
+  border: 1px solid #E2D9CC;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  color: #141720;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.proofTag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: #E85A3C;
+  letter-spacing: 0.08em;
+}
+
+.proofTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.proofBody {
+  margin: 0;
+  font-size: 11px;
+  color: #64748B;
+  line-height: 1.35;
+}
+
+.swatchStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatchStripLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.06em;
+}
+
+.miniSwatches {
+  display: flex;
+  gap: 12px;
+}
+
+.miniSwatch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.swatchDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.elevationModelBlock {
+  position: absolute;
+  bottom: -16px;
+  left: 20px;
+  background: #141720;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+.elevationLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #E2A03F;
+  letter-spacing: 0.08em;
+}
+
+.modelShapes {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.modelBar {
+  width: 14px;
+  background: linear-gradient(to top, rgba(226, 160, 63, 0.4), rgba(226, 160, 63, 0.8));
+  border-radius: 2px 2px 0 0;
+}
+
+/* ── STATE 03: ARCHITECTURAL ARTIFACT ──────── */
+
+.frameworkGrid {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: -10px;
+  bottom: -10px;
+  border: 1px solid rgba(232, 90, 60, 0.15);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.monolithPlate {
+  background: linear-gradient(145deg, #13171F 0%, #0A0D12 100%);
+  border: 1px solid rgba(226, 160, 63, 0.25);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.monolithBody {
+  padding: clamp(20px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: #FFFFFF;
+}
+
+.monolithHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monolithTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #E2A03F;
+  letter-spacing: 0.1em;
+}
+
+.monolithTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.structureDiagram {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.structureFloor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid #E2A03F;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-mono);
+}
+
+.floorIndex {
+  font-size: 10px;
+  font-weight: 600;
+  color: #E2A03F;
+}
+
+.floorData {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.monolithFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+}
+
+.bridgePrompt {
+  font-size: 10.5px;
+  color: #E85A3C;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.bridgeArrow {
+  font-size: 14px;
+  color: #E85A3C;
+}
+
+.scaleBarBlock {
+  position: absolute;
+  bottom: -14px;
+  right: 24px;
+  background: #141720;
+  border: 1px solid rgba(226, 160, 63, 0.3);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #E2A03F;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+.scaleRuler {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tick {
+  width: 1px;
+  height: 6px;
+  background: rgba(226, 160, 63, 0.4);
+}
+
+.tickMajor {
+  width: 1px;
+  height: 10px;
+  background: #E2A03F;
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+
+@media (max-width: 768px) {
+  .sequenceStage {
+    max-width: 100%;
+    height: auto;
+    min-height: 400px;
+  }
+
+  .plateHeader,
+  .workspaceHeader {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  .plateUrl {
+    font-size: 9.5px;
+  }
+
+  .stateBadge {
+    font-size: 8.5px;
+    padding: 2px 5px;
+  }
+
+  .workspaceTopGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mountingRail,
+  .studioBackdrop,
+  .frameworkGrid {
+    display: none;
+  }
+
+  .floatingChip,
+  .elevationModelBlock,
+  .scaleBarBlock {
+    display: none;
+  }
+}
